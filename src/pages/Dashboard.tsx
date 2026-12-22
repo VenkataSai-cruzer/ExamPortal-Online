@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import SebConfigTools from '../components/SebConfigTools';
 
 interface Profile { full_name: string; institution: string; storage_quota_bytes: number }
 
@@ -40,6 +41,7 @@ export default function Dashboard() {
         }}>Sign out</button>{' '}
         <Link to="/">Home</Link>
       </div>
+      <SebConfigTools />
     </main>
   );
 }

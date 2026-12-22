@@ -1,18 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  ExamSecurity,
-  activateExtension,
-  deactivateExtension,
-  detectExtension,
-  type Violation,
-} from '../lib/examSecurity';
+import { ExamSecurity, type Violation } from '../lib/examSecurity';
+import { buildSebConfig, downloadSebConfig, isSebUserAgent } from '../lib/seb';
+import SebInstructions from '../components/SebInstructions';
 
-// Security test page: works without Supabase so Guard + fullscreen + webcam
-// can be verified locally. Real exam page will reuse ExamSecurity the same
-// way, forwarding violations/snapshots to the server instead of a log.
+// Security test page: works without Supabase so SEB detection + fullscreen
+// + webcam + violation flags can be verified locally. In a normal browser
+// the checklist shows SEB missing (with install guidance) and the demo can
+// still run to test flags/webcam — a real exam would refuse to start.
+// Real exam page reuses ExamSecurity the same way, forwarding
+// violations/snapshots to the server instead of a log.
 export default function ExamDemo() {
-  const [extension, setExtension] = useState<'checking' | 'yes' | 'no'>('checking');
-  const [extVersion, setExtVersion] = useState('');
+  const [sebUa] = useState(() => isSebUserAgent());
   const [fullscreen, setFullscreen] = useState(false);
   const [webcam, setWebcam] = useState<'off' | 'on' | 'denied'>('off');
   const [running, setRunning] = useState(false);
@@ -22,14 +20,18 @@ export default function ExamDemo() {
   const previewRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
-    detectExtension().then((r) => {
-      setExtension(r.installed ? 'yes' : 'no');
-      setExtVersion(r.version || '');
-    });
     const onFs = () => setFullscreen(Boolean(document.fullscreenElement));
     document.addEventListener('fullscreenchange', onFs);
     return () => document.removeEventListener('fullscreenchange', onFs);
   }, []);
+
+  async function onDownloadConfig() {
+    const xml = await buildSebConfig({
+      startUrl: window.location.href,
+      allowedUrlPatterns: ['*.supabase.co/*'],
+    });
+    downloadSebConfig(xml, 'examportal-demo.seb');
+  }
 
   async function start() {
     const security = new ExamSecurity({
@@ -39,22 +41,19 @@ export default function ExamDemo() {
     });
     securityRef.current = security;
     security.startMonitoring();
-    await security.requestFullscreen();
+    // Inside SEB the window is already kiosk-fullscreen; in a normal
+    // browser request fullscreen so exit-flagging can be tested.
+    if (!sebUa) await security.requestFullscreen();
     const camOk = await security.startWebcam();
     setWebcam(camOk ? 'on' : 'denied');
     if (camOk && previewRef.current && security.webcamStream) {
       previewRef.current.srcObject = security.webcamStream;
       void previewRef.current.play();
     }
-    if (extension === 'yes') {
-      // Demo token; real flow uses the server-issued attempt session token.
-      await activateExtension('demo-session-token-0123456789', 'Security Demo Exam');
-    }
     setRunning(true);
   }
 
   function stop() {
-    deactivateExtension();
     securityRef.current?.stop();
     securityRef.current = null;
     setRunning(false);
@@ -71,16 +70,18 @@ export default function ExamDemo() {
     <main className="container">
       <h1>Exam security demo</h1>
       <p className="muted">
-        Test page for ExamPortal Guard + fullscreen + webcam. Try switching
-        tabs, opening a new tab, copying text, right-clicking, PrintScreen,
-        or pressing Esc — violations appear below.
+        Test page for Safe Exam Browser + fullscreen + webcam. Try switching
+        apps, copying text, right-clicking, PrintScreen, or pressing Esc —
+        violations appear below. A real exam refuses to start without SEB;
+        this demo lets you test the flags in a normal browser too.
       </p>
       <div className="card">
         <h2>Security checklist</h2>
         <ul>
-          {row('Guard extension', extension === 'checking' ? null : extension === 'yes',
-            extension === 'yes' ? `installed, v${extVersion}` : 'not detected — load extension/ unpacked, then reload')}
-          {row('Fullscreen', fullscreen, fullscreen ? 'active' : 'starts with the demo; Esc exit is flagged')}
+          {row('Safe Exam Browser', sebUa,
+            sebUa ? 'detected (user agent)' : 'not detected — normal browser; a real exam would not start')}
+          {row('Fullscreen', sebUa || fullscreen,
+            sebUa ? 'SEB kiosk mode' : fullscreen ? 'active' : 'starts with the demo; Esc exit is flagged')}
           {row('Webcam', webcam === 'on' ? true : webcam === 'denied' ? false : null,
             webcam === 'on' ? `snapshots taken: ${snapshots}` : webcam === 'denied' ? 'permission denied' : 'starts with the demo')}
         </ul>
@@ -93,6 +94,18 @@ export default function ExamDemo() {
           </div>
         )}
       </div>
+      {!sebUa && (
+        <div className="card" style={{ marginTop: 16 }}>
+          <SebInstructions />
+          <button className="btn" onClick={onDownloadConfig}>
+            Download SEB config for this demo
+          </button>
+          <p className="muted">
+            Then open the downloaded .seb file — SEB relaunches this page
+            locked, and the checklist above should show SEB detected.
+          </p>
+        </div>
+      )}
       <div className="card" style={{ marginTop: 16 }}>
         <h2>Violation log ({violations.length})</h2>
         {violations.length === 0

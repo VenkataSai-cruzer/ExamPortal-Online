@@ -1,9 +1,13 @@
-# ExamPortal Guard — browser extension
+# ExamPortal Guard — browser extension (optional / legacy)
+
+> **Not required.** Online exams now lock down with Safe Exam Browser
+> (see ../docs/SEB.md), which controls the whole laptop session and is
+> free with no store fee. This extension is kept as an optional/legacy
+> alternative for browser-only practice exams; the exam flow does not
+> check for it.
 
 Chrome/Edge Manifest V3 extension that locks the browser to the exam tab
-during an ExamPortal Online exam. Day-one companion to the web exam page:
-the page alone can only *detect*; the extension can also *prevent* inside
-the browser.
+during an ExamPortal Online exam.
 
 ## What it does while an exam session is active
 
@@ -55,7 +59,7 @@ Web implementation: `src/lib/examSecurity.ts`.
 1. Chrome/Edge → `chrome://extensions` (Edge: `edge://extensions`)
 2. Enable **Developer mode**
 3. **Load unpacked** → select this `extension/` folder
-4. Open the exam site → `/exam-demo` → checklist should show Guard detected
+4. Open the exam site → `/exam-demo` (checklist now reports SEB, not Guard)
 
 ## Publishing later
 

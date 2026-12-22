@@ -116,3 +116,10 @@ quota-aware), face-not-visible flag, one session, shuffled questions.
 Phase 2 optional extension for high-stakes exams only.
 Webcam live stream for all students burns free-tier bandwidth/storage;
 snapshots + on-flag clips are the free-tier-friendly professional pattern.
+
+## Decision 2026-12-22 (later): SEB instead of extension
+Venkata chose Safe Exam Browser as the online lockdown for personal laptops
+(free, stronger than an extension, no store fee). Extension kept optional/
+legacy. Implemented: src/lib/seb.ts config generation, seb-check Edge
+Function (Browser Exam Key hash), join/demo checklists require SEB,
+docs/SEB.md. Webcam snapshots + in-page flags remain.

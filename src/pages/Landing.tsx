@@ -6,8 +6,8 @@ export default function Landing() {
       <h1>ExamPortal Online</h1>
       <p className="muted">
         Faculty create exams and share one secret link. Students write from any
-        laptop — no lab, no installation. Live monitoring, results and
-        certificates included.
+        laptop, locked inside Safe Exam Browser (free) — no lab needed.
+        Live monitoring, results and certificates included.
       </p>
       <div className="card">
         <h2>Faculty</h2>
@@ -15,7 +15,7 @@ export default function Landing() {
           exams and file storage — visible only to you.</p>
         <Link className="btn" to="/login">Faculty sign in</Link>
       </div>
-      <p className="muted">Students: open the exam link your faculty shared with you.</p>
+      <p className="muted">Students: install Safe Exam Browser (free, safeexambrowser.org), then open the exam config/link your faculty shared with you.</p>
     </main>
   );
 }

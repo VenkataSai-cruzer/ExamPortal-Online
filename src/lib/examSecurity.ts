@@ -1,10 +1,13 @@
 // Web-side exam security for ExamPortal Online.
 //
-// Layers (see extension/README.md for honest limits):
-//  1. ExamPortal Guard extension handshake + session activation
-//  2. Fullscreen requirement with exit detection (Esc cannot be blocked)
-//  3. Tab/blur/copy/right-click/shortcut violation detection
-//  4. Webcam snapshots (interval + on violation) handed to an upload callback
+// Lockdown is Safe Exam Browser (see docs/SEB.md) — the exam flow requires
+// SEB, verified server-side. This module is the in-page layer inside SEB:
+//  1. Fullscreen requirement with exit detection (Esc cannot be blocked
+//     by a page; inside SEB the kiosk window is the real lockdown)
+//  2. Tab/blur/copy/right-click/shortcut violation detection
+//  3. Webcam snapshots (interval + on violation) handed to an upload callback
+// The Guard extension handshake below is optional/legacy (extension/) and
+// is not required or used by the exam flow.
 // Violations are evidence for teacher review, not automatic punishment.
 
 export interface Violation {
