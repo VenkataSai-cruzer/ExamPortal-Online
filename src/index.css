@@ -26,3 +26,15 @@ label { font-weight: 600; font-size: 14px; }
 .footer { border-top: 1px solid #e2e8f0; margin-top: 40px; padding: 24px 0; }
 .divider { display: flex; align-items: center; gap: 12px; color: #64748b; margin: 20px 0; }
 .divider::before, .divider::after { content: ''; flex: 1; border-top: 1px solid #e2e8f0; }
+.legal { line-height: 1.65; }
+.legal h2 { margin-top: 32px; }
+.legal-note { background: #fffbeb; border-color: #fde68a; margin: 16px 0 24px; }
+.legal-table { width: 100%; border-collapse: collapse; margin: 16px 0; background: #fff; }
+.legal-table th, .legal-table td { border: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; vertical-align: top; }
+.legal-table th { background: #f1f5f9; }
+.legal-nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; }
+.cookie-banner { position: fixed; left: 16px; right: 16px; bottom: 16px; max-width: 720px; margin: 0 auto;
+  background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px 20px;
+  display: flex; gap: 16px; align-items: center; justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(15,23,42,.15); z-index: 50; }
+.cookie-banner p { margin: 0; }

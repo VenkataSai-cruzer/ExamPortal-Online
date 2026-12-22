@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import Downloads from '../components/Downloads';
+import { SiteFooter } from '../components/LegalLayout';
 
 // One front door: (1) college labs (LAN) downloads + auto-updates,
 // (2) online exams — faculty Gmail sign-in, students in Safe Exam Browser.
@@ -87,11 +88,7 @@ export default function Landing() {
         </article>
       </section>
 
-      <footer className="footer muted">
-        <p>ExamPortal — offline LAN exams for college labs, and online exams in
-          Safe Exam Browser. Free for colleges; open source on{' '}
-          <a href="https://github.com/VenkataSai-cruzer/ExamPortal" target="_blank" rel="noreferrer">GitHub</a>.</p>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
