@@ -1,0 +1,91 @@
+# ExamPortal Online (Phase B)
+
+Separate online product. The LAN ExamPortal (`../ExamPortal`) is untouched:
+different folder, different database, different deployment.
+
+Faculty sign up, get an isolated workspace (own subjects, sections, students,
+questions, exams, results, certificates, file storage with quota), create an
+exam, and share a secret join link. Students open the link on any laptop,
+log in with roll number + password, and write in the browser. Live monitoring,
+results and certificates work like the LAN product.
+
+## Architecture (free tier)
+
+| Layer | Service | Free limits (checked Dec 2026) |
+|---|---|---|
+| Frontend | Cloudflare Pages (React + TS + Vite) | Unlimited static requests/bandwidth |
+| Database | Supabase Postgres | 500 MB DB, shared CPU |
+| Auth | Supabase Auth (faculty) | 50,000 monthly active users |
+| Files | Supabase Storage | 1 GB total, 50 MB/file |
+| Realtime | Supabase Realtime | 200 concurrent connections |
+| Server logic | Supabase Edge Functions | 500k invocations/month |
+| Egress | Supabase | 5 GB/month |
+
+Capacity at small scale: 500 MB holds lakhs of question/answer rows; 1 GB
+storage at the default 50 MB/faculty quota serves ~20 faculty. Text exams use
+very little egress. When a college outgrows this, Supabase Pro is the upgrade
+path — no rewrite.
+
+### Multi-tenancy (per-faculty isolation)
+One shared database, professional style: every tenant table carries
+`faculty_id`, and Postgres Row Level Security enforces
+`auth.uid() = faculty_id` on every row. Faculty A cannot read or write
+Faculty B's data even with a crafted API call — the database itself refuses.
+Files live in one private bucket under `<faculty_id>/...` folders with
+matching storage policies. Each profile has `storage_quota_bytes`
+(default 50 MB) and a `faculty_storage_usage` view; enforce quota in the
+upload Edge Function / client check before upload.
+
+### Students never touch tables directly
+Students have no Supabase Auth account and **no RLS access at all** (anon is
+denied on every table). All student actions go through Edge Functions running
+with the service-role key, which validate the join link, roll number,
+password, attempt ownership and timer server-side. The answer key
+(`questions.correct_option`) is only ever read inside those functions —
+it never reaches a student device. Scoring happens server-side on submit.
+
+### Keep-alive (free-tier pause)
+Supabase pauses free projects after ~1 week of inactivity. Prevent it with a
+scheduled ping: a GitHub Actions cron (free) or cron-job.org hitting
+`GET <SUPABASE_URL>/rest/v1/` with the anon key every 2–3 days, or simply
+using the app weekly. If paused, restore from the Supabase dashboard
+(data is kept; restore window is 1 year). No automatic backups on free tier —
+export results regularly; add a weekly `pg_dump` GitHub Action when live.
+
+## Security model — honest limits
+A browser **cannot lock down** a student's own laptop like the LAN Electron
+kiosk. Alt+Tab, a phone, ChatGPT on a second device, or screenshots cannot be
+prevented by any website. Online security is therefore **detection +
+evidence**, like Mettl/Proctorio:
+- Secret, expiring, revocable join link (only its SHA-256 hash is stored)
+- Roll number + password, section check, one active attempt/session
+- Fullscreen requirement; tab-switch / blur / copy / right-click / shortcut
+  flags recorded in `exam_events` for faculty review — flags are evidence,
+  not automatic punishment
+- Questions shuffled per student, served without the answer key
+- Server-side timer and scoring; autosave so a crash/reload resumes
+- Optional webcam proctoring is a later phase, not in this skeleton
+
+Use LAN mode for high-stakes exams; online for practice, quizzes, makeup and
+remote exams.
+
+## Setup (needs Venkata's accounts)
+1. Create a free Supabase project (region: Mumbai `ap-south-1` if offered).
+2. SQL Editor → paste and run `supabase/schema.sql`.
+3. Storage → create private bucket `faculty-files`; apply the storage
+   policies noted at the bottom of `schema.sql`.
+4. Authentication → enable Email provider; disable public signups later if
+   faculty accounts should be invite-only.
+5. Deploy Edge Functions: `supabase functions deploy student-join student-submit`
+   (set `SUPABASE_SERVICE_ROLE_KEY` as a function secret — never in frontend).
+6. Frontend: copy `.env.example` to `.env`, fill `VITE_SUPABASE_URL` and
+   `VITE_SUPABASE_ANON_KEY` (anon key is safe in the browser; RLS protects data).
+7. `npm install && npm run dev` locally; deploy `dist/` to Cloudflare Pages
+   (build command `npm run build`, output `dist`, same env vars in Pages).
+8. Add the keep-alive ping (above).
+
+## Layout
+- `supabase/schema.sql` — tables, indexes, RLS, quota view, storage notes
+- `supabase/functions/` — student join/submit Edge Function stubs
+- `src/` — React frontend skeleton (landing, faculty login/dashboard, student join)
+- `DISCUSSION-online-vs-lan.md` — decision record

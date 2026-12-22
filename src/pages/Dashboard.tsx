@@ -1,0 +1,45 @@
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { supabase } from '../lib/supabase';
+
+interface Profile { full_name: string; institution: string; storage_quota_bytes: number }
+
+export default function Dashboard() {
+  const navigate = useNavigate();
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [counts, setCounts] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    (async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) { navigate('/login'); return; }
+      const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single();
+      setProfile(data as Profile | null);
+      // RLS returns only this faculty's rows.
+      for (const table of ['subjects', 'sections', 'students', 'questions', 'exams']) {
+        const { count } = await supabase.from(table).select('*', { count: 'exact', head: true });
+        setCounts((c) => ({ ...c, [table]: count ?? 0 }));
+      }
+    })();
+  }, [navigate]);
+
+  return (
+    <main className="container">
+      <h1>Faculty dashboard</h1>
+      <p className="muted">{profile?.full_name || 'Faculty'}
+        {profile?.institution ? ` · ${profile.institution}` : ''} · storage quota{' '}
+        {profile ? `${Math.round(profile.storage_quota_bytes / 1048576)} MB` : '—'}</p>
+      <div className="card">
+        <p>Subjects: {counts.subjects ?? '…'} · Sections: {counts.sections ?? '…'} ·
+          Students: {counts.students ?? '…'} · Questions: {counts.questions ?? '…'} ·
+          Exams: {counts.exams ?? '…'}</p>
+        <p className="muted">Next build steps: subject/section/student management,
+          question bank, exam creation + join link, live monitoring, results.</p>
+        <button className="btn" onClick={async () => {
+          await supabase.auth.signOut(); navigate('/');
+        }}>Sign out</button>{' '}
+        <Link to="/">Home</Link>
+      </div>
+    </main>
+  );
+}
