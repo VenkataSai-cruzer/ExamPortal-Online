@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { buildSebConfig, downloadSebConfig, isSebUserAgent } from '../lib/seb';
 import { checkSebWithServer, type SebCheckResult } from '../lib/sebCheck';
@@ -11,8 +11,10 @@ import SebInstructions from '../components/SebInstructions';
 // login. No browser extension is required.
 export default function JoinExam() {
   const { token } = useParams();
-  const [rollNumber, setRollNumber] = useState('');
-  const [password, setPassword] = useState('');
+  const navigate = useNavigate();
+  const [examCode, setExamCode] = useState('');
+  const [fullName, setFullName] = useState('');
+  const [registrationNumber, setRegistrationNumber] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [sebUa] = useState(() => isSebUserAgent());
@@ -57,7 +59,7 @@ export default function JoinExam() {
     }
     // Student flow goes through the Edge Function; students have no table access.
     const { data, error } = await supabase.functions.invoke('student-join', {
-      body: { token, rollNumber, password },
+      body: { token, fullName: fullName.trim(), registrationNumber: registrationNumber.trim().toUpperCase() },
     });
     setBusy(false);
     setMessage(error ? `Could not join: ${error.message}`
@@ -71,6 +73,22 @@ export default function JoinExam() {
       {ok === null ? '…' : ok ? '✅' : '❌'} <strong>{label}</strong> — <span className="muted">{note}</span>
     </li>
   );
+
+  if (!token) {
+    return (
+      <main className="container">
+        <h1>Join exam</h1>
+        <form className="card" onSubmit={(e) => { e.preventDefault(); navigate(`/join/${examCode.trim()}`); }}>
+          <p className="muted">Paste the exam code from the link your faculty shared.
+            You will then open the exam in Safe Exam Browser and enter your name
+            and registration number — no account or password needed.</p>
+          <label>Exam code<input required value={examCode}
+            onChange={(e) => setExamCode(e.target.value)} placeholder="e.g. a1b2c3d4e5f6" /></label>
+          <button className="btn" type="submit">Continue</button>
+        </form>
+      </main>
+    );
+  }
 
   return (
     <main className="container">
@@ -103,13 +121,14 @@ export default function JoinExam() {
         </div>
       ) : (
         <form className="card" style={{ marginTop: 16 }} onSubmit={onSubmit}>
-          <p className="muted">Enter your roll number and password. The exam runs
+          <p className="muted">Enter your name and registration number exactly as
+            on your college ID. No account or password needed. The exam runs
             locked in Safe Exam Browser; webcam snapshots and leaving the exam
             window are recorded for your faculty.</p>
-          <label>Roll number<input required value={rollNumber}
-            onChange={(e) => setRollNumber(e.target.value)} /></label>
-          <label>Password<input type="password" required value={password}
-            onChange={(e) => setPassword(e.target.value)} /></label>
+          <label>Full name<input required autoComplete="name" value={fullName}
+            onChange={(e) => setFullName(e.target.value)} placeholder="e.g. Ananya Sharma" /></label>
+          <label>Registration number<input required value={registrationNumber}
+            onChange={(e) => setRegistrationNumber(e.target.value)} placeholder="e.g. 22B91A0501" /></label>
           {message && <p role="status">{message}</p>}
           <button className="btn" disabled={busy || !sebVerified} type="submit">
             {busy ? 'Joining…' : sebVerified ? 'Join exam' : 'Waiting for SEB verification…'}</button>

@@ -12,6 +12,7 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/join" element={<JoinExam />} />
         <Route path="/join/:token" element={<JoinExam />} />
         <Route path="/exam-demo" element={<ExamDemo />} />
         <Route path="*" element={<main className="container"><h1>Not found</h1></main>} />

@@ -9,6 +9,15 @@ export default function Login() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
+  async function onGoogle() {
+    setError('');
+    const { error: err } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: `${window.location.origin}/dashboard` },
+    });
+    if (err) setError(err.message);
+  }
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setBusy(true); setError('');
@@ -24,6 +33,14 @@ export default function Login() {
         <p className="card">Supabase is not configured yet. Copy <code>.env.example</code> to
           <code> .env</code> and add your project URL and anon key.</p>
       )}
+      <div className="card">
+        <button className="btn google" type="button" onClick={onGoogle}>
+          Continue with Gmail (Google)
+        </button>
+        <p className="muted">Faculty workspace is created automatically on first
+          Gmail sign-in. Your subjects, exams and storage stay visible only to you.</p>
+        <div className="divider">or email</div>
+      </div>
       <form className="card" onSubmit={onSubmit}>
         <label>Email<input type="email" required value={email}
           onChange={(e) => setEmail(e.target.value)} /></label>

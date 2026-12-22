@@ -51,7 +51,7 @@ create table public.students (
   section_id uuid references public.sections(id) on delete set null,
   roll_number text not null,
   full_name text not null,
-  password_hash text not null, -- bcrypt, set by faculty/import; checked in Edge Function
+  password_hash text, -- optional legacy; online students enter name + registration number, no password
   must_change_password boolean not null default true,
   created_at timestamptz not null default now(),
   unique (faculty_id, roll_number)
@@ -105,6 +105,8 @@ create table public.attempts (
   faculty_id uuid not null references public.profiles(id) on delete cascade,
   exam_id uuid not null references public.exams(id) on delete cascade,
   student_id uuid not null references public.students(id) on delete cascade,
+  student_name text, -- snapshot of name entered at join (online entry)
+  registration_number text, -- snapshot of registration number entered at join
   status text not null default 'in_progress'
     check (status in ('in_progress','submitted','auto_submitted','flagged')),
   question_order uuid[] not null default '{}', -- shuffled per student
@@ -214,3 +216,11 @@ end $$;
 -- create policy "faculty delete own files" on storage.objects for delete to authenticated
 --   using (bucket_id = 'faculty-files' and (storage.foldername(name))[1] = auth.uid()::text);
 -- Quota: check faculty_storage_usage before upload (client + Edge Function).
+
+-- Student entry policy (online): no student account/password. In SEB the
+-- student enters name + registration number. student-join upserts the
+-- students row on (faculty_id, roll_number=registration_number) and the
+-- attempt on unique (exam_id, student_id): same registration number joining
+-- again RESUMES the same attempt (crash/reconnect safe); a submitted attempt
+-- can never be restarted. Name mismatch on resume is flagged to faculty
+-- (exam_events 'identity_name_mismatch'), not silently accepted as new.

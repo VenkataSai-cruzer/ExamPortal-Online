@@ -3,11 +3,11 @@
 Separate online product. The LAN ExamPortal (`../ExamPortal`) is untouched:
 different folder, different database, different deployment.
 
-Faculty sign up, get an isolated workspace (own subjects, sections, students,
+Faculty sign in with Gmail (docs/GOOGLE-LOGIN.md), get an isolated workspace (own subjects, sections, students,
 questions, exams, results, certificates, file storage with quota), create an
 exam, and share a secret join link plus a Safe Exam Browser (SEB) config.
 Students install SEB (free, Windows/macOS/iOS), open the config on any
-laptop, log in with roll number + password, and write locked inside SEB.
+laptop, enter name + registration number (no account/password), and write locked inside SEB.
 Live monitoring, results and certificates work like the LAN product.
 See docs/SEB.md.
 
@@ -99,3 +99,5 @@ remote exams.
 - `extension/` — Guard extension, optional/legacy (SEB is the lockdown)
 - `src/` — React frontend skeleton (landing, faculty login/dashboard, student join)
 - `DISCUSSION-online-vs-lan.md` — decision record
+
+Unified front door: landing page has LAN downloads (latest GitHub Release, auto-updating apps — docs/AUTO-UPDATE.md) and online exams on one site.
