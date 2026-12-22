@@ -83,9 +83,9 @@ remote exams.
    policies noted at the bottom of `schema.sql`.
 4. Authentication → enable Email provider; disable public signups later if
    faculty accounts should be invite-only.
-5. Deploy Edge Functions: `supabase functions deploy student-join student-submit seb-check`
-   and set the SEB secret: `supabase secrets set SEB_BROWSER_EXAM_KEY=<bek>` (docs/SEB.md)
-   (set `SUPABASE_SERVICE_ROLE_KEY` as a function secret — never in frontend).
+5. Deploy Edge Functions and set secrets — see docs/EDGE-FUNCTIONS.md
+   (`ATTEMPT_TOKEN_SECRET`, `SEB_BROWSER_EXAM_KEY`, `ALLOWED_ORIGINS`).
+   Service-role key is auto-injected; never put secrets in the frontend.
 6. Frontend: copy `.env.example` to `.env`, fill `VITE_SUPABASE_URL` and
    `VITE_SUPABASE_ANON_KEY` (anon key is safe in the browser; RLS protects data).
 7. `npm install && npm run dev` locally; deploy `dist/` to Cloudflare Pages
@@ -94,7 +94,7 @@ remote exams.
 
 ## Layout
 - `supabase/schema.sql` — tables, indexes, RLS, quota view, storage notes
-- `supabase/functions/` — student join/submit Edge Function stubs
+- `supabase/functions/` — student join/submit/SEB Edge Functions (docs/EDGE-FUNCTIONS.md)
 - `docs/SEB.md` — Safe Exam Browser flow, config, Browser Exam Key check
 - `extension/` — Guard extension, optional/legacy (SEB is the lockdown)
 - `src/` — React frontend skeleton (landing, faculty login/dashboard, student join)

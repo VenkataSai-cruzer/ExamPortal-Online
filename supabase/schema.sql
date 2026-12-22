@@ -122,6 +122,8 @@ create table public.attempts (
   submitted_at timestamptz,
   score numeric,
   max_score numeric,
+  percentage numeric,
+  passed boolean,
   unique (exam_id, student_id)
 );
 
@@ -239,3 +241,5 @@ alter table public.exams add column if not exists negative_marking numeric not n
 alter table public.exams add column if not exists results_visibility text not null default 'manual';
 alter table public.exams add column if not exists webcam_required boolean not null default true;
 alter table public.exams add column if not exists seb_required boolean not null default true;
+alter table public.attempts add column if not exists percentage numeric;
+alter table public.attempts add column if not exists passed boolean;

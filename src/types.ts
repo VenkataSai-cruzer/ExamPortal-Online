@@ -35,6 +35,7 @@ export interface Attempt {
   student_name: string | null; registration_number: string | null;
   status: AttemptStatus; question_order: string[]; started_at: string;
   expires_at: string; submitted_at: string | null; score: number | null; max_score: number | null;
+  percentage: number | null; passed: boolean | null;
 }
 export interface Answer {
   id: string; faculty_id: string; attempt_id: string; question_id: string;
@@ -62,5 +63,5 @@ export interface StudentExamPayload {
   attemptId: string; attemptToken?: string;
   exam: { title: string; durationMinutes: number; webcamRequired: boolean };
   questions: StudentQuestion[]; answers: Record<string, OptionKey>;
-  expiresAt: string; resumed?: boolean;
+  expiresAt: string; resumed?: boolean; remainingSeconds?: number; status?: AttemptStatus;
 }
