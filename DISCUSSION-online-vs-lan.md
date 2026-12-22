@@ -88,3 +88,31 @@ isolation, storage buckets per faculty, realtime live grid.
 B if never-pause matters more than build speed.
 Capacity check (small scale): 500MB DB = lakhs of question/answer rows;
 1GB storage with 50MB/faculty quota = 20 faculty; text exams use tiny egress.
+
+## Venkata 2026-12-22: online security requirements
+Webcam access, no Esc exit, fullscreen, no tab changes, no screenshot,
+no text copy, no other movements; dedicated browser extension if needed.
+
+### What web page alone can/cannot do
+CAN: require fullscreen (request; Esc exit is browser/OS reserved, cannot be
+blocked by page — but exit is detected instantly -> flag/pause/auto-submit
+policy), detect tab switch/blur, block copy/cut/right-click/selection/
+shortcuts in page, detect PrintScreen keyup (after capture), webcam via
+getUserMedia with periodic snapshots + client-side face presence check.
+CANNOT: block OS screenshot tools, Alt+Tab to other apps, second device,
+phone, ChatGPT on phone. Detection + evidence + teacher review.
+
+### Extension (Proctorio model)
+CAN add: block/close other tabs & windows in that browser, block downloads,
+clear clipboard, detect devtools, enforce single window, block known AI sites.
+CANNOT: block other apps, OS screenshot, phone/second device.
+Costs: Chrome/Edge only, install friction, scary permissions, Web Store
+review, maintenance. Students resist; colleges must mandate it.
+
+### Recommendation
+Phase 1 web-only: fullscreen required + exit=flag, tab/blur/copy/right-click
+flags, webcam snapshots (e.g. every 30s + on flag, stored in faculty folder,
+quota-aware), face-not-visible flag, one session, shuffled questions.
+Phase 2 optional extension for high-stakes exams only.
+Webcam live stream for all students burns free-tier bandwidth/storage;
+snapshots + on-flag clips are the free-tier-friendly professional pattern.
