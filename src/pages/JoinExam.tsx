@@ -62,10 +62,15 @@ export default function JoinExam() {
       body: { token, fullName: fullName.trim(), registrationNumber: registrationNumber.trim().toUpperCase() },
     });
     setBusy(false);
-    setMessage(error ? `Could not join: ${error.message}`
-      : `Joined: ${JSON.stringify(data)}`);
-    // TODO: render exam UI (SEB kiosk fullscreen, one-by-one questions,
-    // autosave, webcam snapshots + tab/blur/copy flags via examSecurity).
+    if (error || !data?.attemptId) {
+      setMessage(`Could not join: ${error?.message ?? 'unexpected server response'}`);
+      return;
+    }
+    sessionStorage.setItem(`attempt-payload-${data.attemptId}`, JSON.stringify(data));
+    if (data.attemptToken) {
+      sessionStorage.setItem(`attempt-token-${data.attemptId}`, data.attemptToken);
+    }
+    navigate(`/exam/${data.attemptId}`);
   }
 
   const row = (label: string, ok: boolean | null, note: string) => (

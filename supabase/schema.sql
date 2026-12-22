@@ -79,6 +79,13 @@ create table public.exams (
   status text not null default 'draft' check (status in ('draft','published','closed')),
   is_practice boolean not null default false,
   results_published boolean not null default false,
+  total_questions int not null default 0 check (total_questions >= 0),
+  shuffle_questions boolean not null default true,
+  negative_marking numeric not null default 0 check (negative_marking >= 0),
+  results_visibility text not null default 'manual'
+    check (results_visibility in ('manual','immediate','hidden')),
+  webcam_required boolean not null default true,
+  seb_required boolean not null default true,
   created_at timestamptz not null default now()
 );
 
@@ -224,3 +231,11 @@ end $$;
 -- again RESUMES the same attempt (crash/reconnect safe); a submitted attempt
 -- can never be restarted. Name mismatch on resume is flagged to faculty
 -- (exam_events 'identity_name_mismatch'), not silently accepted as new.
+
+-- Migration for projects created from an earlier schema version:
+alter table public.exams add column if not exists total_questions int not null default 0;
+alter table public.exams add column if not exists shuffle_questions boolean not null default true;
+alter table public.exams add column if not exists negative_marking numeric not null default 0;
+alter table public.exams add column if not exists results_visibility text not null default 'manual';
+alter table public.exams add column if not exists webcam_required boolean not null default true;
+alter table public.exams add column if not exists seb_required boolean not null default true;

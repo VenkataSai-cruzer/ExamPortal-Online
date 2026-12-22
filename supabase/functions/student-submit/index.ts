@@ -15,6 +15,14 @@ Deno.serve(async (req) => {
   // student-join (HMAC with a function secret); reject expired attempts
   // except final submit within grace window.
   switch (action) {
+    case 'get':
+      // TODO: return StudentExamPayload (questions without correct_option,
+      // saved answers, expiresAt) for resume after crash/reconnect.
+      break;
+    case 'snapshot':
+      // TODO: store webcam JPEG (imageBase64) under faculty-files/<faculty_id>/
+      // snapshots/<attempt_id>/, quota-checked; record exam_events row.
+      break;
     case 'autosave':
       // TODO: upsert answers rows for attempt; validate option in A-D.
       break;

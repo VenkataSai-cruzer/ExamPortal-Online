@@ -34,8 +34,12 @@ export default function Dashboard() {
         <p>Subjects: {counts.subjects ?? '…'} · Sections: {counts.sections ?? '…'} ·
           Students: {counts.students ?? '…'} · Questions: {counts.questions ?? '…'} ·
           Exams: {counts.exams ?? '…'}</p>
-        <p className="muted">Next build steps: subject/section/student management,
-          question bank, exam creation + join link, live monitoring, results.</p>
+        <p className="row-actions">
+          <Link className="btn" to="/faculty/exams">My exams</Link>
+          <Link className="btn secondary" to="/faculty/questions">Question bank</Link>
+          <Link className="btn secondary" to="/faculty/subjects">Subjects</Link>
+          <Link className="btn secondary" to="/faculty/sections">Sections</Link>
+        </p>
         <button className="btn" onClick={async () => {
           await supabase.auth.signOut(); navigate('/');
         }}>Sign out</button>{' '}
