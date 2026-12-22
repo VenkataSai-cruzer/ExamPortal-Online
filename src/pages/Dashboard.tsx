@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import SebConfigTools from '../components/SebConfigTools';
+import { SkeletonRows } from '../components/Loading';
 
 interface Profile { full_name: string; institution: string; storage_quota_bytes: number }
 
@@ -9,6 +10,7 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     (async () => {
@@ -21,6 +23,7 @@ export default function Dashboard() {
         const { count } = await supabase.from(table).select('*', { count: 'exact', head: true });
         setCounts((c) => ({ ...c, [table]: count ?? 0 }));
       }
+      setLoading(false);
     })();
   }, [navigate]);
 
@@ -30,6 +33,7 @@ export default function Dashboard() {
       <p className="muted">{profile?.full_name || 'Faculty'}
         {profile?.institution ? ` · ${profile.institution}` : ''} · storage quota{' '}
         {profile ? `${Math.round(profile.storage_quota_bytes / 1048576)} MB` : '—'}</p>
+      {loading && <SkeletonRows rows={3} label="Loading your workspace…" />}
       <div className="card">
         <p>Subjects: {counts.subjects ?? '…'} · Sections: {counts.sections ?? '…'} ·
           Students: {counts.students ?? '…'} · Questions: {counts.questions ?? '…'} ·

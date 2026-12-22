@@ -154,7 +154,11 @@ export function Cookies() {
   return (
     <LegalLayout title="Cookie Policy">
       <p>ExamPortal uses only essential cookies and browser local storage. There are no
-        advertising, analytics or third-party tracking cookies.</p>
+        advertising or third-party tracking cookies. Optional privacy-friendly,
+        cookieless analytics (e.g. Plausible/Umami) may be enabled by the operator on
+        public pages only — never on exam, join, login or faculty pages — and only if
+        configured; it is disabled by default. If enabled, this page and the Privacy
+        Policy must name the provider before launch.</p>
       <table className="legal-table">
         <thead>
           <tr><th>Name / key</th><th>Type</th><th>Purpose</th><th>Duration</th></tr>

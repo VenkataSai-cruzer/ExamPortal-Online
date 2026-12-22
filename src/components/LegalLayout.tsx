@@ -13,6 +13,7 @@ export const LEGAL_LINKS: Array<[string, string]> = [
   ['/license', 'Licence'],
   ['/acceptable-use', 'Acceptable Use'],
   ['/data-retention', 'Data Retention'],
+  ['/contact', 'Contact'],
 ];
 
 export function SiteFooter() {

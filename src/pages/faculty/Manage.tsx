@@ -52,7 +52,7 @@ function NameCrud({ table, title, placeholder, hint }: {
         <label>New {title.slice(0, -1).toLowerCase()}
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder={placeholder} /></label>
         <button className="btn" disabled={!facultyId}>Add</button>
-        {message && <p role="status">{message}</p>}
+        {message && <p className="form-message" role="status">{message}</p>}
       </form>
       <div style={{ height: 16 }} />
       {ready && facultyId && rows.length === 0

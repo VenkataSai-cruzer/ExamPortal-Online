@@ -91,7 +91,7 @@ export default function Exams() {
         </div>
         <p style={{ marginTop: 16 }}>
           <button className="btn" disabled={!facultyId}>Create draft exam</button></p>
-        {message && <p role="status">{message}</p>}
+        {message && <p className="form-message" role="status">{message}</p>}
       </form>
 
       <div style={{ height: 16 }} />

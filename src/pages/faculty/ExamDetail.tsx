@@ -136,7 +136,7 @@ export default function ExamDetail() {
         <Link className="btn secondary" to={`/faculty/exams/${exam.id}/live`}>Live monitoring</Link>
         <Link className="btn secondary" to={`/faculty/exams/${exam.id}/results`}>Results</Link>
       </div>
-      {message && <p role="status">{message}</p>}
+      {message && <p className="form-message" role="status">{message}</p>}
 
       <div className="card">
         <h2>Questions in this exam ({selected.length})</h2>

@@ -88,7 +88,7 @@ export default function Results() {
           {exam.results_published ? 'Hide results from students' : 'Publish results to students'}</button>}
         <button className="btn secondary" onClick={load}>Refresh</button>
       </div>
-      {message && <p role="status">{message}</p>}
+      {message && <p className="form-message" role="status">{message}</p>}
       {attempts.length === 0
         ? <Empty text="No attempts yet. Students appear here once they join via the exam link in SEB." />
         : <div className="card" style={{ padding: 0, overflowX: 'auto' }}>

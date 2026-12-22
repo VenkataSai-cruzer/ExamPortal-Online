@@ -63,3 +63,41 @@ input[type=checkbox] { width:auto; margin:0 8px 0 0; }
 .option { display:block; width:100%; text-align:left; padding:14px 16px; margin:10px 0; border:1px solid #cbd5e1; border-radius:10px; background:#fff; cursor:pointer; font:inherit; }
 .option.selected { border-color:#1d4ed8; background:#eff6ff; font-weight:600; }
 .live-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px; }
+
+/* --- Professional checklist additions --- */
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+:focus-visible { outline:3px solid #93c5fd; outline-offset:2px; }
+.field-error { color:#b91c1c; font-size:14px; margin:-8px 0 12px; }
+input[aria-invalid="true"], textarea[aria-invalid="true"], select[aria-invalid="true"] { border-color:#b91c1c; background:#fef2f2; }
+.loading-row { display:flex; align-items:center; gap:10px; color:#64748b; }
+.spinner { width:18px; height:18px; border-radius:50%; border:3px solid #dbeafe; border-top-color:#1d4ed8; animation:spin .8s linear infinite; flex:none; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.skeleton-card { margin:16px 0; }
+.skeleton-row { height:16px; border-radius:6px; margin:12px 0; background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%); background-size:200% 100%; animation:shimmer 1.4s infinite; }
+@keyframes shimmer { to { background-position:-200% 0; } }
+@media (prefers-reduced-motion: reduce) { .spinner, .skeleton-row { animation:none; } }
+.sticky-mobile-cta { display:none; }
+img { max-width:100%; height:auto; }
+
+/* Mobile breakpoints */
+@media (max-width: 768px) {
+  .container, .container.wide { padding:16px 12px 96px; }
+  .hero { padding:28px 0 20px; }
+  .hero-actions .btn { flex:1 1 auto; text-align:center; }
+  .grid2, .grid3 { grid-template-columns:1fr; }
+  .download-list li { flex-direction:column; align-items:flex-start; }
+  .legal-table, .table { display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .cookie-banner { flex-direction:column; align-items:stretch; bottom:84px; }
+  .faculty-nav { gap:10px; font-size:14px; }
+  .sticky-mobile-cta { display:flex; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:40;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96);
+    border-top:1px solid #e2e8f0; box-shadow:0 -6px 20px rgba(15,23,42,.08); }
+  .sticky-mobile-cta .btn { flex:1; text-align:center; }
+}
+@media (max-width: 420px) {
+  .hero h1 { font-size:30px; }
+  .lead { font-size:16px; }
+  .card { padding:16px; }
+  .btn { padding:10px 14px; }
+}
+.form-message { background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px 12px; }

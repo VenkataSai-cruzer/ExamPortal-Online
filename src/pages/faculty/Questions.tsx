@@ -108,7 +108,7 @@ export default function Questions() {
           {editingId && <button type="button" className="btn secondary"
             onClick={() => { setEditingId(null); setForm(blank()); }}>Cancel edit</button>}
         </div>
-        {message && <p role="status">{message}</p>}
+        {message && <p className="form-message" role="status">{message}</p>}
       </form>
 
       <div className="card" style={{ marginTop: 16 }}>

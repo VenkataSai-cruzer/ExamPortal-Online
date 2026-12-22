@@ -73,7 +73,7 @@ export default function SebConfigTools() {
         or tap the seb:// link — the exam opens locked. No browser extension
         is needed.
       </p>
-      {message && <p role="status">{message}</p>}
+      {message && <p className="form-message" role="status">{message}</p>}
     </div>
   );
 }

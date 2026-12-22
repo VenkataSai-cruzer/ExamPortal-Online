@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { SkeletonRows } from './Loading';
 
 // LAN downloads come straight from GitHub Releases of the LAN repo.
 // Public API, no token: GET /repos/{owner}/{repo}/releases/latest
@@ -37,7 +38,7 @@ export default function Downloads() {
     return () => { alive = false; };
   }, []);
 
-  if (state === 'loading') return <p className="muted">Checking for the latest release…</p>;
+  if (state === 'loading') return <SkeletonRows rows={3} label="Checking for the latest release…" />;
 
   if (state === 'none' || !release) {
     return (

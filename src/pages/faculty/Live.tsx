@@ -82,7 +82,7 @@ export default function Live() {
         <span className="muted">Writing {writing} · Submitted {submitted} · Total {attempts.length}
           {lastRefresh ? ` · refreshed ${lastRefresh.toLocaleTimeString()}` : ''}</span>
       </div>
-      {message && <p role="status">{message}</p>}
+      {message && <p className="form-message" role="status">{message}</p>}
       {attempts.length === 0
         ? <Empty text="No students yet. Publish the exam and share the join link / SEB config." />
         : <div className="live-grid">

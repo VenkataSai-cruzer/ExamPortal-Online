@@ -90,7 +90,7 @@ export default function ExamDemo() {
           : <button className="btn" onClick={stop}>End demo exam</button>}
         {webcam === 'on' && (
           <div style={{ marginTop: 16 }}>
-            <video ref={previewRef} muted playsInline width={240} style={{ borderRadius: 8 }} />
+            <video ref={previewRef} muted playsInline width={240} style={{ borderRadius: 8 }} aria-label="Your webcam preview" />
           </div>
         )}
       </div>

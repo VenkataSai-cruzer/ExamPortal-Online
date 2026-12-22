@@ -1,0 +1,10 @@
+# ExamPortal — replace the Sitemap domain when the production domain is set.
+User-agent: *
+Allow: /
+Disallow: /faculty
+Disallow: /dashboard
+Disallow: /exam
+Disallow: /join
+Disallow: /login
+
+Sitemap: https://examportal.example.com/sitemap.xml

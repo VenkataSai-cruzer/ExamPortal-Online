@@ -1,12 +1,14 @@
 import { FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase, supabaseConfigured } from '../lib/supabase';
+import { FieldError } from '../components/Loading';
 
 export default function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string,string>>({});
   const [busy, setBusy] = useState(false);
 
   async function onGoogle() {
@@ -20,6 +22,11 @@ export default function Login() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    const errs: Record<string,string> = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = 'Enter a valid email address.';
+    if (!password) errs.password = 'Enter your password.';
+    setFieldErrors(errs);
+    if (Object.keys(errs).length) return;
     setBusy(true); setError('');
     const { error: err } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
@@ -41,12 +48,16 @@ export default function Login() {
           Gmail sign-in. Your subjects, exams and storage stay visible only to you.</p>
         <div className="divider">or email</div>
       </div>
-      <form className="card" onSubmit={onSubmit}>
-        <label>Email<input type="email" required value={email}
+      <form className="card" onSubmit={onSubmit} noValidate>
+        <label>Email<input type="email" required value={email} autoComplete="email"
+          aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
           onChange={(e) => setEmail(e.target.value)} /></label>
-        <label>Password<input type="password" required value={password}
+        <FieldError id="login-email-error" message={fieldErrors.email} />
+        <label>Password<input type="password" required value={password} autoComplete="current-password"
+          aria-invalid={!!fieldErrors.password} aria-describedby={fieldErrors.password ? 'login-password-error' : undefined}
           onChange={(e) => setPassword(e.target.value)} /></label>
-        {error && <p role="alert">{error}</p>}
+        <FieldError id="login-password-error" message={fieldErrors.password} />
+        {error && <p className="field-error" role="alert">{error}</p>}
         <button className="btn" disabled={busy} type="submit">
           {busy ? 'Signing in…' : 'Sign in'}</button>
       </form>

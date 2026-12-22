@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import { buildSebConfig, downloadSebConfig, isSebUserAgent } from '../lib/seb';
 import { checkSebWithServer, type SebCheckResult } from '../lib/sebCheck';
 import SebInstructions from '../components/SebInstructions';
+import { FieldError } from '../components/Loading';
 
 // Student join. The exam requires Safe Exam Browser: opened in a normal
 // browser this page only offers the .seb config download + instructions;
@@ -16,6 +17,7 @@ export default function JoinExam() {
   const [fullName, setFullName] = useState('');
   const [registrationNumber, setRegistrationNumber] = useState('');
   const [message, setMessage] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string,string>>({});
   const [busy, setBusy] = useState(false);
   const [sebUa] = useState(() => isSebUserAgent());
   const [sebCheck, setSebCheck] = useState<SebCheckResult | null>(null);
@@ -47,6 +49,11 @@ export default function JoinExam() {
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    const errs: Record<string,string> = {};
+    if (fullName.trim().length < 3) errs.fullName = 'Enter your full name as on your college ID.';
+    if (!/^[A-Za-z0-9-]{4,20}$/.test(registrationNumber.trim())) errs.registrationNumber = 'Enter a valid registration number (letters/numbers, 4–20 characters).';
+    setFieldErrors(errs);
+    if (Object.keys(errs).length) return;
     setBusy(true); setMessage('');
     // Re-verify SEB with the server immediately before starting; the
     // student-join function will repeat this check server-side.
@@ -125,16 +132,20 @@ export default function JoinExam() {
           </button>
         </div>
       ) : (
-        <form className="card" style={{ marginTop: 16 }} onSubmit={onSubmit}>
+        <form className="card" style={{ marginTop: 16 }} onSubmit={onSubmit} noValidate>
           <p className="muted">Enter your name and registration number exactly as
             on your college ID. No account or password needed. The exam runs
             locked in Safe Exam Browser; webcam snapshots and leaving the exam
             window are recorded for your faculty.</p>
           <label>Full name<input required autoComplete="name" value={fullName}
+            aria-invalid={!!fieldErrors.fullName} aria-describedby={fieldErrors.fullName ? 'join-name-error' : undefined}
             onChange={(e) => setFullName(e.target.value)} placeholder="e.g. Ananya Sharma" /></label>
+          <FieldError id="join-name-error" message={fieldErrors.fullName} />
           <label>Registration number<input required value={registrationNumber}
+            aria-invalid={!!fieldErrors.registrationNumber} aria-describedby={fieldErrors.registrationNumber ? 'join-reg-error' : undefined}
             onChange={(e) => setRegistrationNumber(e.target.value)} placeholder="e.g. 22B91A0501" /></label>
-          {message && <p role="status">{message}</p>}
+          <FieldError id="join-reg-error" message={fieldErrors.registrationNumber} />
+          {message && <p className="field-error" role="alert">{message}</p>}
           <button className="btn" disabled={busy || !sebVerified} type="submit">
             {busy ? 'Joining…' : sebVerified ? 'Join exam' : 'Waiting for SEB verification…'}</button>
         </form>
