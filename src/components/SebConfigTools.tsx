@@ -20,7 +20,7 @@ export default function SebConfigTools() {
         // Students' SEB must also reach Supabase for API/realtime calls.
         allowedUrlPatterns: ['*.supabase.co/*'],
       });
-      const slug = (examTitle.trim() || 'examportal-exam')
+      const slug = (examTitle.trim() || 'proctify-exam')
         .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
       downloadSebConfig(xml, `${slug}.seb`);
       setMessage('Config downloaded. Share this .seb file with students, or host it and share the seb:// link below.');

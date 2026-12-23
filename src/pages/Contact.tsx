@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { CONTACT_EMAIL, OWNER_NAME, SiteFooter } from '../components/LegalLayout';
 import { FieldError } from '../components/Loading';
 
-// Owner must fill CONTACT_EMAIL / OWNER_NAME / address in LegalLayout.tsx.
+// Contact details live in LegalLayout.tsx.
 // No fake address is published. The form opens the visitor's mail app
 // (mailto) once a real email is set; until then it explains the placeholder.
 export default function Contact() {
@@ -21,7 +21,7 @@ export default function Contact() {
     setErrors(errs);
     if (Object.keys(errs).length) return;
     if (!placeholder) {
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('ExamPortal enquiry from ' + name.trim())}&body=${encodeURIComponent(message.trim() + '\n\n— ' + name.trim() + ' (' + email.trim() + ')')}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Proctify enquiry from ' + name.trim())}&body=${encodeURIComponent(message.trim() + '\n\n— ' + name.trim() + ' (' + email.trim() + ')')}`;
     }
     navigate('/thank-you');
   }

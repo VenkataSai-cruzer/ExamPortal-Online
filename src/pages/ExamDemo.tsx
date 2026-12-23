@@ -30,7 +30,7 @@ export default function ExamDemo() {
       startUrl: window.location.href,
       allowedUrlPatterns: ['*.supabase.co/*'],
     });
-    downloadSebConfig(xml, 'examportal-demo.seb');
+    downloadSebConfig(xml, 'proctify-demo.seb');
   }
 
   async function start() {

@@ -1,4 +1,4 @@
-// Web-side exam security for ExamPortal Online.
+// Web-side exam security for Proctify Online.
 //
 // Lockdown is Safe Exam Browser (see docs/SEB.md) — the exam flow requires
 // SEB, verified server-side. This module is the in-page layer inside SEB:

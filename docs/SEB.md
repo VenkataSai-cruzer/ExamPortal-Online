@@ -1,4 +1,4 @@
-# Safe Exam Browser (SEB) — ExamPortal Online lockdown
+# Safe Exam Browser (SEB) — Proctify Online lockdown
 
 Decision (2026-12-22): online exams on personal laptops run locked inside
 **Safe Exam Browser** instead of requiring a browser extension. SEB is free

@@ -22,24 +22,24 @@ import { usePageMeta, DEFAULT_META, type PageMeta } from './lib/usePageMeta';
 
 const ROUTE_META: Array<[RegExp, PageMeta]> = [
   [/^\/$/, DEFAULT_META],
-  [/^\/login/, { title: 'Faculty Sign In', description: 'Faculty sign in to ExamPortal with Gmail to create and run online exams.', noindex: true }],
-  [/^\/contact/, { title: 'Contact', description: 'Contact the ExamPortal team about lab or online exams for your college.' }],
+  [/^\/login/, { title: 'Faculty Sign In', description: 'Faculty sign in to Proctify with Gmail to create and run online exams.', noindex: true }],
+  [/^\/contact/, { title: 'Contact', description: 'Contact the Proctify team about lab or online exams for your college.' }],
   [/^\/thank-you/, { title: 'Thank You', description: 'Thank you — your message or exam submission was received.', noindex: true }],
-  [/^\/privacy/, { title: 'Privacy Policy', description: 'How ExamPortal handles faculty, student, webcam and exam data.' }],
-  [/^\/terms/, { title: 'Terms of Service', description: 'Terms for using ExamPortal LAN and online exam services.' }],
-  [/^\/cookies/, { title: 'Cookie Policy', description: 'ExamPortal uses only essential cookies and local storage. No tracking or advertising cookies.' }],
-  [/^\/license/, { title: 'Licence', description: 'ExamPortal software licence and third-party licence attributions.' }],
-  [/^\/acceptable-use/, { title: 'Acceptable Use', description: 'Acceptable use rules for ExamPortal faculty, students and institutions.' }],
-  [/^\/data-retention/, { title: 'Data Retention', description: 'How long ExamPortal keeps results, webcam snapshots, flags and logs.' }],
+  [/^\/privacy/, { title: 'Privacy Policy', description: 'How Proctify handles faculty, student, webcam and exam data.' }],
+  [/^\/terms/, { title: 'Terms of Service', description: 'Terms for using Proctify LAN and online exam services.' }],
+  [/^\/cookies/, { title: 'Cookie Policy', description: 'Proctify uses only essential cookies and local storage. No tracking or advertising cookies.' }],
+  [/^\/license/, { title: 'Licence', description: 'Proctify software licence and third-party licence attributions.' }],
+  [/^\/acceptable-use/, { title: 'Acceptable Use', description: 'Acceptable use rules for Proctify faculty, students and institutions.' }],
+  [/^\/data-retention/, { title: 'Data Retention', description: 'How long Proctify keeps results, webcam snapshots, flags and logs.' }],
   [/^\/join/, { title: 'Join Exam', description: 'Join your online exam in Safe Exam Browser with your name and registration number.', noindex: true }],
-  [/^\/exam/, { title: 'Exam in Progress', description: 'Your ExamPortal exam session.', noindex: true }],
-  [/^\/(dashboard|faculty)/, { title: 'Faculty Workspace', description: 'Your ExamPortal faculty workspace — subjects, questions, exams and results.', noindex: true }],
+  [/^\/exam/, { title: 'Exam in Progress', description: 'Your Proctify exam session.', noindex: true }],
+  [/^\/(dashboard|faculty)/, { title: 'Faculty Workspace', description: 'Your Proctify faculty workspace — subjects, questions, exams and results.', noindex: true }],
 ];
 
 function RouteMeta() {
   const { pathname } = useLocation();
   const meta = ROUTE_META.find(([re]) => re.test(pathname))?.[1]
-    ?? { title: 'Page Not Found', description: 'This ExamPortal page does not exist.', noindex: true };
+    ?? { title: 'Page Not Found', description: 'This Proctify page does not exist.', noindex: true };
   usePageMeta(meta);
   return null;
 }

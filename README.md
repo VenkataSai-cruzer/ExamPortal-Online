@@ -1,6 +1,6 @@
-# ExamPortal Online (Phase B)
+# Proctify — Secure Adaptive Digital Assessment (Online)
 
-Separate online product. The LAN ExamPortal (`../ExamPortal`) is untouched:
+Separate online product. The LAN system (local folder `../ExamPortal`, GitHub repo `VenkataSai-cruzer/ExamPortal` until renamed) is untouched:
 different folder, different database, different deployment.
 
 Faculty sign in with Gmail (docs/GOOGLE-LOGIN.md), get an isolated workspace (own subjects, sections, students,

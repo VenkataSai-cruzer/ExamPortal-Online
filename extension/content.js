@@ -1,4 +1,4 @@
-// ExamPortal Guard — content script on the exam origin.
+// Proctify Guard — content script on the exam origin.
 //
 // Page <-> extension protocol (window.postMessage, same origin only):
 //   page -> { source:'examportal-page', type:'GUARD_PING', nonce }

@@ -4,7 +4,7 @@ export function Privacy() {
   return (
     <LegalLayout title="Privacy Policy">
       <h2>Who we are</h2>
-      <p>ExamPortal is operated by {OWNER_NAME} (“we”, “us”). It provides (a) downloadable
+      <p>Proctify is operated by {OWNER_NAME} (“we”, “us”). It provides (a) downloadable
         software for offline examinations on a college lab network (LAN version), and
         (b) an online examination service where faculty create exams and students write
         them in Safe Exam Browser. Contact for privacy matters: {CONTACT_EMAIL}.</p>
@@ -76,7 +76,7 @@ export function Privacy() {
         where an institution has a legal or academic-record obligation.</p>
 
       <h2>Students and minors</h2>
-      <p>ExamPortal is provided to colleges and faculty for their students. The institution
+      <p>Proctify is provided to colleges and faculty for their students. The institution
         is responsible for having a lawful basis (including any required consent) to run
         exams and any webcam/integrity monitoring for its students, and for informing
         students before the exam. Where students are minors, the institution is responsible
@@ -99,7 +99,7 @@ export function Terms() {
   return (
     <LegalLayout title="Terms of Service">
       <h2>The service</h2>
-      <p>ExamPortal, operated by {OWNER_NAME}, provides downloadable software for offline
+      <p>Proctify, operated by {OWNER_NAME}, provides downloadable software for offline
         lab examinations (LAN version) and an online examination service (faculty sign in,
         create exams; students write them in Safe Exam Browser). By using the service you
         agree to these terms.</p>
@@ -111,7 +111,7 @@ export function Terms() {
         <li>Inform students before an exam about monitoring (webcam snapshots, integrity flags)
           and obtain any consent your institution requires.</li>
         <li>Review flagged attempts fairly; integrity flags are evidence for human judgement,
-          and the institution — not ExamPortal — decides any academic-integrity outcome.</li>
+          and the institution — not Proctify — decides any academic-integrity outcome.</li>
         <li>Export or back up records you must keep; free-tier limits below apply.</li>
       </ul>
 
@@ -153,7 +153,7 @@ export function Terms() {
 export function Cookies() {
   return (
     <LegalLayout title="Cookie Policy">
-      <p>ExamPortal uses only essential cookies and browser local storage. There are no
+      <p>Proctify uses only essential cookies and browser local storage. There are no
         advertising or third-party tracking cookies. Optional privacy-friendly,
         cookieless analytics (e.g. Plausible/Umami) may be enabled by the operator on
         public pages only — never on exam, join, login or faculty pages — and only if
@@ -194,8 +194,8 @@ export function Cookies() {
 export function Licence() {
   return (
     <LegalLayout title="Software Licence">
-      <h2>ExamPortal software</h2>
-      <p>ExamPortal is intended to be released as open source so colleges can use it freely.
+      <h2>Proctify software</h2>
+      <p>Proctify is intended to be released as open source so colleges can use it freely.
         The final open-source licence is <strong>to be chosen by the owner</strong> — the MIT
         Licence is recommended — and until a licence file is published in the repository,{' '}
         <strong>no open-source licence is granted</strong> and all rights are reserved by{' '}
@@ -205,7 +205,7 @@ export function Licence() {
         repository and update this page with its full text or a link.]</p>
 
       <h2>Third-party software</h2>
-      <p>ExamPortal builds on open-source components, each under its own licence, including:</p>
+      <p>Proctify builds on open-source components, each under its own licence, including:</p>
       <table className="legal-table">
         <thead><tr><th>Component</th><th>Used for</th><th>Licence</th></tr></thead>
         <tbody>
@@ -218,8 +218,8 @@ export function Licence() {
         </tbody>
       </table>
       <p>Safe Exam Browser is a separate application by the SEB Consortium / ETH Zürich,
-        downloaded from safeexambrowser.org; ExamPortal generates configuration files for it
-        and verifies its Browser Exam Key. SEB is not bundled with or endorsed by ExamPortal.
+        downloaded from safeexambrowser.org; Proctify generates configuration files for it
+        and verifies its Browser Exam Key. SEB is not bundled with or endorsed by Proctify.
         Full licence texts for bundled components are included with the software distributions
         and in the source repositories.</p>
     </LegalLayout>
@@ -229,7 +229,7 @@ export function Licence() {
 export function AcceptableUse() {
   return (
     <LegalLayout title="Acceptable Use Policy">
-      <p>You must not use ExamPortal to:</p>
+      <p>You must not use Proctify to:</p>
       <ul>
         <li>Cheat, help others cheat, impersonate a student or faculty member, or submit
           work that is not your own.</li>

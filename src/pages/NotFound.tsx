@@ -9,7 +9,7 @@ export default function NotFound() {
       <p className="muted lead">The page you are looking for does not exist or has moved.
         If you followed an exam link, check the full link your faculty shared.</p>
       <div className="hero-actions">
-        <Link className="btn" to="/">ExamPortal home</Link>
+        <Link className="btn" to="/">Proctify home</Link>
         <Link className="btn secondary" to="/join">Join an exam</Link>
         <Link className="btn secondary" to="/contact">Contact</Link>
       </div>

@@ -13,7 +13,7 @@ export default function ThankYou() {
         ? 'Your answers are saved on the server. Results are published by your faculty — check with them for when and where.'
         : 'Thanks for reaching out. We will reply to the email you gave us.'}</p>
       <div className="hero-actions">
-        <Link className="btn" to="/">Back to ExamPortal home</Link>
+        <Link className="btn" to="/">Back to Proctify home</Link>
         <Link className="btn secondary" to="/contact">Contact</Link>
       </div>
       <SiteFooter />

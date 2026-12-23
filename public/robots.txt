@@ -1,4 +1,4 @@
-# ExamPortal — replace the Sitemap domain when the production domain is set.
+# Proctify — replace the Sitemap domain when the production domain is set.
 User-agent: *
 Allow: /
 Disallow: /faculty
@@ -7,4 +7,4 @@ Disallow: /exam
 Disallow: /join
 Disallow: /login
 
-Sitemap: https://examportal.example.com/sitemap.xml
+Sitemap: https://proctify.example.com/sitemap.xml

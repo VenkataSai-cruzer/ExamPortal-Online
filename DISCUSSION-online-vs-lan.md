@@ -1,7 +1,7 @@
 # Phase B discussion: Online mode vs LAN mode
 
 Status: DISCUSSION ONLY — no code until Venkata decides. Separate folder so the
-working ExamPortal repo stays untouched.
+working Proctify repo stays untouched.
 
 ## The real question first
 Where will online students sit?
@@ -60,7 +60,7 @@ C. College server public IP — free if IT cooperates, slow approval.
 4. Domain: free github.io or buy later?
 
 ## Venkata decision 2026-12-22: online fully separate from LAN, incl DB, free tier
-- Separate online product/folder; LAN ExamPortal untouched.
+- Separate online product/folder; LAN Proctify untouched.
 - Every faculty account gets own isolated storage, professional multi-tenant style.
 - Small scale, must stay on free tier.
 
