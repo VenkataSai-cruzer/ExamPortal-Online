@@ -1,0 +1,57 @@
+# Proctify — Supabase CLI configuration
+# Docs: https://supabase.com/docs/guides/local-development/cli/config
+# This file lets the CLI link to the hosted project and push migrations
+# automatically (supabase link + supabase db push) instead of pasting SQL
+# into the dashboard. See docs/SUPABASE-CLI.md.
+
+project_id = "proctify"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+# Add the production site origin here (and in the dashboard under
+# Authentication -> URL Configuration) when Cloudflare Pages is live:
+additional_redirect_urls = ["http://localhost:5173/**"]
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+# Faculty file storage. Declared here for local dev; on the hosted project
+# the bucket is created by migration 20261223000001_storage.sql
+# (private bucket, per-faculty folder policies).
+[storage]
+enabled = true
+port = 54324
+file_size_limit = "50MiB"
+
+[storage.buckets.faculty-files]
+public = false
+file_size_limit = "5MiB"
+allowed_mime_types = ["image/jpeg", "image/png", "application/pdf"]
+
+# Edge Functions: student flow has no Supabase account, so these are called
+# with the anon key from the browser/SEB. They enforce their own checks
+# (join-link hash, SEB Browser Exam Key, HMAC attempt token).
+[functions.seb-check]
+verify_jwt = true
+
+[functions.student-join]
+verify_jwt = true
+
+[functions.student-submit]
+verify_jwt = true
