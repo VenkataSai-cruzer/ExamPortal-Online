@@ -34,7 +34,7 @@ export default function JoinExam() {
       startUrl: window.location.href,
       allowedUrlPatterns: ['*.supabase.co/*'],
     });
-    downloadSebConfig(xml, 'examportal-exam.seb');
+    downloadSebConfig(xml, 'proctify-exam.seb');
   }
 
   async function onTestWebcam() {

@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 
 export interface PageMeta { title: string; description: string; image?: string; noindex?: boolean }
 
-const SITE = 'ExamPortal';
+const SITE = 'Proctify';
 export const DEFAULT_META: PageMeta = {
-  title: 'ExamPortal — Lab & Online Exams for Colleges',
+  title: 'Proctify — Secure Adaptive Digital Assessment',
   description: 'Offline LAN exams for college labs and online exams in Safe Exam Browser. Faculty sign in with Gmail; students join with name and registration number.',
   image: '/og-image.png',
 };

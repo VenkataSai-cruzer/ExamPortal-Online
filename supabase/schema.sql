@@ -1,4 +1,4 @@
--- ExamPortal Online — Supabase schema
+-- Proctify Online — Supabase schema
 -- Multi-tenant: every tenant row carries faculty_id; RLS enforces isolation.
 -- Students have NO direct table access: anon/authenticated-student access is
 -- denied everywhere. Student flow runs in Edge Functions with service role.

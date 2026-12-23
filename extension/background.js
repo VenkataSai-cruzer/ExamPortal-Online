@@ -1,4 +1,4 @@
-// ExamPortal Guard — background service worker (Manifest V3).
+// Proctify Guard — background service worker (Manifest V3).
 //
 // Enforcement model: the exam page asks the content script to activate a
 // session (with the server-issued session token). While active, this worker

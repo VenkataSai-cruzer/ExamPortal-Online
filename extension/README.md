@@ -1,4 +1,4 @@
-# ExamPortal Guard — browser extension (optional / legacy)
+# Proctify Guard — browser extension (optional / legacy)
 
 > **Not required.** Online exams now lock down with Safe Exam Browser
 > (see ../docs/SEB.md), which controls the whole laptop session and is
@@ -7,7 +7,7 @@
 > check for it.
 
 Chrome/Edge Manifest V3 extension that locks the browser to the exam tab
-during an ExamPortal Online exam.
+during an Proctify Online exam.
 
 ## What it does while an exam session is active
 
@@ -43,7 +43,7 @@ during an ExamPortal Online exam.
 | `tabs` | Identify/close/refocus tabs, detect navigation away |
 | `downloads` | Cancel downloads during the exam |
 | `storage` | Keep session state in `chrome.storage.session` (cleared on browser close) |
-| host permissions (exam origins only) | Run the content script only on ExamPortal pages: `localhost`, `127.0.0.1`, `*.pages.dev`. **Change to the production domain before publishing** — narrower is better for store review |
+| host permissions (exam origins only) | Run the content script only on Proctify pages: `localhost`, `127.0.0.1`, `*.pages.dev`. **Change to the production domain before publishing** — narrower is better for store review |
 
 No `scripting`, no `<all_urls>`, no webRequest interception.
 

@@ -26,7 +26,7 @@ export default function CookieConsent() {
   return (
     <div className="cookie-banner" role="region" aria-label="Cookie notice">
       <p>
-        ExamPortal uses only essential cookies and local storage — to keep faculty
+        Proctify uses only essential cookies and local storage — to keep faculty
         signed in and remember preferences. No advertising or tracking cookies.{' '}
         <Link to="/cookies">Cookie Policy</Link>
       </p>

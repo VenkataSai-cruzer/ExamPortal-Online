@@ -8,7 +8,7 @@ export default function Landing() {
   return (
     <main className="container wide">
       <header className="hero">
-        <p className="eyebrow">ExamPortal</p>
+        <p className="eyebrow">Proctify · Secure Adaptive Digital Assessment</p>
         <h1>Exams for your lab.<br />Exams from anywhere.</h1>
         <p className="muted lead">
           One system, two ways to run an exam. In the college lab, locked kiosk

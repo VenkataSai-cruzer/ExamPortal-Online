@@ -20,7 +20,7 @@ export default function FacultyLayout({ title, children }: { title: string; chil
   return (
     <main className="container wide">
       <nav className="faculty-nav">
-        <Link to="/dashboard" className="brand">ExamPortal Online</Link>
+        <Link to="/dashboard" className="brand">Proctify Online</Link>
         <NavLink to="/dashboard">Dashboard</NavLink>
         <NavLink to="/faculty/subjects">Subjects</NavLink>
         <NavLink to="/faculty/sections">Sections</NavLink>

@@ -1,6 +1,6 @@
 {
-  "name": "ExamPortal",
-  "short_name": "ExamPortal",
+  "name": "Proctify",
+  "short_name": "Proctify",
   "description": "Offline LAN exams for college labs and online exams in Safe Exam Browser.",
   "start_url": "/",
   "display": "standalone",

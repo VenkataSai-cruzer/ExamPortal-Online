@@ -1,4 +1,4 @@
-// Safe Exam Browser (SEB) helpers for ExamPortal Online.
+// Safe Exam Browser (SEB) helpers for Proctify Online.
 //
 // SEB is the required lockdown for online exams (the Guard extension in
 // extension/ is optional/legacy and is NOT required by the exam flow).
@@ -142,7 +142,7 @@ export async function buildSebConfig(
 }
 
 /** Trigger a browser download of a .seb config file. */
-export function downloadSebConfig(xml: string, filename = 'examportal-exam.seb'): void {
+export function downloadSebConfig(xml: string, filename = 'proctify-exam.seb'): void {
   const blob = new Blob([xml], { type: 'application/seb' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
