@@ -78,9 +78,10 @@ remote exams.
 
 ## Setup (needs Venkata's accounts)
 1. Create a free Supabase project (region: Mumbai `ap-south-1` if offered).
-2. SQL Editor → paste and run `supabase/schema.sql`.
-3. Storage → create private bucket `faculty-files`; apply the storage
-   policies noted at the bottom of `schema.sql`.
+2. Link the CLI and push the schema automatically — no SQL paste:
+   `supabase login`, `supabase link --project-ref <ref>`, `supabase db push`
+   (creates tables, RLS, private `faculty-files` bucket + policies).
+   Full steps: docs/SUPABASE-CLI.md.
 4. Authentication → enable Email provider; disable public signups later if
    faculty accounts should be invite-only.
 5. Deploy Edge Functions and set secrets — see docs/EDGE-FUNCTIONS.md
@@ -93,7 +94,8 @@ remote exams.
 8. Add the keep-alive ping (above).
 
 ## Layout
-- `supabase/schema.sql` — tables, indexes, RLS, quota view, storage notes
+- `supabase/migrations/` — CLI migrations (source of truth for `db push`); `supabase/schema.sql` — readable reference copy of the initial schema
+- `supabase/config.toml` — Supabase CLI project config (docs/SUPABASE-CLI.md)
 - `supabase/functions/` — student join/submit/SEB Edge Functions (docs/EDGE-FUNCTIONS.md)
 - `docs/SEB.md` — Safe Exam Browser flow, config, Browser Exam Key check
 - `extension/` — Guard extension, optional/legacy (SEB is the lockdown)
